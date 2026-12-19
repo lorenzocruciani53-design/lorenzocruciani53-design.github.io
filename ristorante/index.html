@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Osteria del Borgo – Traditional Italian Cuisine</title>
+<meta name="description" content="Osteria del Borgo: homemade pasta, local wine and traditional Italian recipes. Book your table online.">
+<style>
+  :root{--bg:#1c1512;--card:#271e19;--cream:#f4ead9;--gold:#d9a441;--muted:#b9a993;--red:#a8442f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--cream);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:10;background:rgba(28,21,18,.92);backdrop-filter:blur(6px);border-bottom:1px solid #3a2d25}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-size:1.35rem;letter-spacing:.04em}
+  .logo span{color:var(--gold)}
+  .links{display:flex;gap:28px;font-family:system-ui,sans-serif;font-size:.95rem}
+  .links a:hover{color:var(--gold)}
+  .btn{display:inline-block;background:var(--gold);color:#1c1512;padding:12px 26px;border-radius:40px;font-family:system-ui,sans-serif;font-weight:600;border:0;cursor:pointer;font-size:1rem}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--muted)}
+  .menu-toggle{display:none;background:none;border:0;color:var(--cream);font-size:1.6rem;cursor:pointer}
+  .hero{position:relative;min-height:86vh;display:flex;align-items:center;overflow:hidden;
+    background:radial-gradient(ellipse at 70% 40%,#5a3522 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,#3d241a 0%,transparent 55%),var(--bg)}
+  .hero .wrap{width:100%}
+  .hero svg.deco{position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:min(480px,40vw);opacity:.9}
+  .hero-text{position:relative;max-width:560px}
+  .eyebrow{font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.25em;font-size:.8rem;color:var(--gold)}
+  h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.08;margin:14px 0 20px;font-weight:normal}
+  h1 em{color:var(--gold)}
+  .hero p{color:var(--muted);font-size:1.15rem;margin-bottom:32px}
+  .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+  section{padding:96px 0}
+  h2{font-size:clamp(2rem,4vw,2.8rem);font-weight:normal;margin-bottom:12px}
+  .sub{color:var(--muted);font-family:system-ui,sans-serif;margin-bottom:44px}
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+  .stat{background:var(--card);border-radius:14px;padding:20px;text-align:center}
+  .stat b{display:block;font-size:2rem;color:var(--gold);font-weight:normal}
+  .stat span{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--muted)}
+  .about-art{aspect-ratio:4/5;border-radius:200px 200px 16px 16px;background:linear-gradient(160deg,#a8442f,#5a3522 60%,#2d1d16);display:flex;align-items:center;justify-content:center}
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;font-family:system-ui,sans-serif}
+  .tab{background:var(--card);color:var(--cream);border:1px solid #3a2d25;padding:10px 20px;border-radius:40px;cursor:pointer;font-size:.95rem}
+  .tab.active{background:var(--gold);color:#1c1512;border-color:var(--gold)}
+  .menu-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 56px}
+  .dish{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px dashed #4a3a30}
+  .dish h3{font-weight:normal;font-size:1.2rem}
+  .dish p{font-family:system-ui,sans-serif;font-size:.9rem;color:var(--muted)}
+  .price{color:var(--gold);font-size:1.2rem;white-space:nowrap}
+  .tag{font-family:system-ui,sans-serif;font-size:.7rem;background:#3d5a2a;color:#d8f0c4;padding:2px 8px;border-radius:20px;margin-left:8px;vertical-align:middle}
+  .book{background:var(--card)}
+  .book-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
+  .info p{font-family:system-ui,sans-serif;color:var(--muted);margin-bottom:18px}
+  .info strong{color:var(--cream);display:block;font-family:Georgia,serif;font-weight:normal;font-size:1.1rem}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-family:system-ui,sans-serif}
+  label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+  input,select,textarea{background:var(--bg);border:1px solid #4a3a30;color:var(--cream);padding:12px 14px;border-radius:10px;font:inherit;font-size:1rem}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+  .full{grid-column:1/-1}
+  .ok{display:none;grid-column:1/-1;background:#2f4423;color:#d8f0c4;padding:14px;border-radius:10px}
+  .map{margin-top:24px;height:180px;border-radius:14px;background:
+    linear-gradient(90deg,transparent 48%,#4a3a30 48%,#4a3a30 52%,transparent 52%),
+    linear-gradient(0deg,transparent 45%,#4a3a30 45%,#4a3a30 49%,transparent 49%),
+    linear-gradient(35deg,transparent 60%,#3a2d25 60%,#3a2d25 63%,transparent 63%),#211913;position:relative}
+  .map::after{content:"📍";position:absolute;left:50%;top:47%;transform:translate(-50%,-100%);font-size:2rem}
+  footer{padding:36px 0;text-align:center;font-family:system-ui,sans-serif;font-size:.85rem;color:var(--muted);border-top:1px solid #3a2d25}
+  @media(max-width:820px){
+    .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:20px 24px;gap:16px;border-bottom:1px solid #3a2d25}
+    .links.open{display:flex}
+    .menu-toggle{display:block}
+    nav .btn{display:none}
+    .about,.book-grid,.menu-list{grid-template-columns:1fr}
+    .about-art{display:none}
+    .hero svg.deco{opacity:.25}
+    form{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo">Osteria <span>del Borgo</span></a>
+    <div class="links" id="links">
+      <a href="#about">About</a><a href="#menu">Menu</a><a href="#book">Book a table</a>
+    </div>
+    <a href="#book" class="btn">Reserve</a>
+    <button class="menu-toggle" aria-label="Open menu" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <svg class="deco" viewBox="0 0 400 400" aria-hidden="true">
+    <circle cx="200" cy="200" r="170" fill="#e9dcc4"/>
+    <circle cx="200" cy="200" r="140" fill="#f6efe2"/>
+    <g fill="none" stroke="#d9a441" stroke-width="7" stroke-linecap="round">
+      <path d="M120 210c30-40 60 30 90-10s60 30 80-10"/><path d="M115 230c35-35 65 30 95-8s60 28 85-12"/>
+      <path d="M125 190c30-35 60 25 85-8s55 25 80-8"/><path d="M135 250c30-30 55 25 85-5s50 22 70-6"/>
+    </g>
+    <circle cx="170" cy="175" r="16" fill="#a8442f"/><circle cx="240" cy="235" r="14" fill="#a8442f"/><circle cx="215" cy="160" r="12" fill="#a8442f"/>
+    <path d="M250 150c10-14 26-14 30 0-12 4-20 6-30 0z" fill="#4f7a35"/><path d="M160 250c8-12 22-12 26 0-10 4-17 5-26 0z" fill="#4f7a35"/>
+  </svg>
+  <div class="wrap"><div class="hero-text">
+    <div class="eyebrow">Since 1987 · Family recipes</div>
+    <h1>Real Italian food, <em>made by hand</em> every day.</h1>
+    <p>Fresh pasta, slow-cooked sauces and wine from local hills. A table for friends, families and anyone who loves good food.</p>
+    <div class="actions"><a href="#book" class="btn">Book a table</a><a href="#menu" class="btn ghost">See the menu</a></div>
+  </div></div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <div class="eyebrow">Our story</div>
+      <h2>Three generations in one kitchen</h2>
+      <p class="sub">Grandma Rosa opened the osteria with six tables and one rule: nothing frozen, nothing rushed. Today her grandchildren still roll the pasta every morning.</p>
+      <div class="stats">
+        <div class="stat"><b>35+</b><span>years open</span></div>
+        <div class="stat"><b>4.8★</b><span>guest rating</span></div>
+        <div class="stat"><b>100%</b><span>homemade pasta</span></div>
+      </div>
+    </div>
+    <div class="about-art" aria-hidden="true">
+      <svg viewBox="0 0 200 200" width="60%"><path d="M60 40h80l-10 70a30 30 0 0 1-60 0z" fill="#f4ead9" opacity=".9"/><path d="M66 70h68l-5 40a24 24 0 0 1-58 0z" fill="#7a1f2b"/><rect x="96" y="130" width="8" height="40" fill="#f4ead9"/><rect x="70" y="168" width="60" height="8" rx="4" fill="#f4ead9"/></svg>
+    </div>
+  </div>
+</section>
+
+<section id="menu" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Menu</div>
+    <h2>What's cooking today</h2>
+    <p class="sub">Seasonal dishes, changed every month. Ask us about gluten-free pasta.</p>
+    <div class="tabs" role="tablist"></div>
+    <div class="menu-list" id="menu-list"></div>
+  </div>
+</section>
+
+<section id="book" class="book">
+  <div class="wrap book-grid">
+    <div class="info">
+      <div class="eyebrow">Visit us</div>
+      <h2>Book your table</h2>
+      <p><strong>Address</strong>Via del Borgo 12, Old Town</p>
+      <p><strong>Opening hours</strong>Tue–Sun · 12:00–14:30 · 19:00–23:00<br>Closed on Mondays</p>
+      <p><strong>Phone</strong>+39 000 000 0000</p>
+      <div class="map" aria-label="Map"></div>
+    </div>
+    <form id="form">
+      <label>Name<input required name="name" placeholder="Your name"></label>
+      <label>Phone<input required name="phone" type="tel" placeholder="+39 ..."></label>
+      <label>Date<input required name="date" type="date" id="date"></label>
+      <label>Time<select name="time" id="time"></select></label>
+      <label>Guests<select name="guests" id="guests"></select></label>
+      <label>Occasion<select name="occasion"><option>None</option><option>Birthday</option><option>Anniversary</option><option>Business</option></select></label>
+      <label class="full">Notes<textarea name="notes" rows="3" placeholder="Allergies, high chair, ..."></textarea></label>
+      <button class="btn full" type="submit">Request reservation</button>
+      <div class="ok" id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>© Osteria del Borgo · Demo project – fictional business created as a web design portfolio sample</footer>
+
+<script>
+const MENU={
+  "Starters":[["Bruschetta al pomodoro","Grilled bread, fresh tomatoes, basil, olive oil",7,"veg"],["Tagliere del Borgo","Local cured meats and aged cheeses",14],["Burrata e alici","Creamy burrata, anchovies, lemon zest",12],["Arancini","Crispy rice balls with ragù and mozzarella",8]],
+  "Pasta":[["Tagliatelle al ragù","Slow-cooked beef and pork ragù, 6 hours",15],["Cacio e pepe","Tonnarelli, pecorino romano, black pepper",13,"veg"],["Ravioli di ricotta","Ricotta and spinach, butter and sage",14,"veg"],["Pici all'aglione","Hand-rolled pici, garlic tomato sauce",13,"veg"]],
+  "Mains":[["Tagliata di manzo","Sliced beef steak, rocket, parmesan",22],["Pollo alla cacciatora","Chicken stew with olives and rosemary",17],["Branzino al forno","Oven-baked sea bass, potatoes, capers",21],["Parmigiana","Layered aubergine, tomato and mozzarella",14,"veg"]],
+  "Desserts":[["Tiramisù della nonna","Grandma Rosa's original recipe",7,"veg"],["Panna cotta","With wild berry sauce",6,"veg"],["Cantucci e vin santo","Almond biscuits with sweet wine",8,"veg"]]
+};
+const tabs=document.querySelector('.tabs'),list=document.getElementById('menu-list');
+function show(cat){
+  tabs.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.textContent===cat));
+  list.innerHTML=MENU[cat].map(([n,d,p,v])=>`<div class="dish"><div><h3>${n}${v?'<span class="tag">vegetarian</span>':''}</h3><p>${d}</p></div><div class="price">€${p}</div></div>`).join('');
+}
+Object.keys(MENU).forEach(cat=>{const b=document.createElement('button');b.className='tab';b.textContent=cat;b.onclick=()=>show(cat);tabs.appendChild(b)});
+show('Pasta');
+
+const time=document.getElementById('time');
+['12:00','12:30','13:00','13:30','14:00','19:00','19:30','20:00','20:30','21:00','21:30','22:00'].forEach(t=>time.add(new Option(t)));
+const guests=document.getElementById('guests');
+for(let i=1;i<=10;i++)guests.add(new Option(i+(i===1?' person':' people'),i));guests.value=2;
+const date=document.getElementById('date');date.min=new Date().toISOString().slice(0,10);
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=new Date(date.value+'T12:00');
+  if(d.getDay()===1){alert('Sorry, we are closed on Mondays. Please choose another day.');return}
+  const f=new FormData(e.target),ok=document.getElementById('ok');
+  ok.textContent=`Thank you, ${f.get('name')}! Your request for ${guests.selectedOptions[0].text} on ${d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})} at ${f.get('time')} has been received. We'll confirm by phone.`;
+  ok.style.display='block';e.target.reset();guests.value=2;
+});
+</script>
+</body>
+</html>

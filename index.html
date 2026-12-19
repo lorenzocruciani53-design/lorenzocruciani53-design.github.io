@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lorenzo C. – Websites & Automation</title>
+<meta name="description" content="Portfolio of Lorenzo C.: responsive websites for small businesses, Excel and Python automation.">
+<style>
+  :root{--bg:#fafaf7;--ink:#1b1d21;--muted:#62666e;--line:#e6e4dd;--accent:#3b5bdb}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{padding:28px 0;display:flex;justify-content:space-between;align-items:center}
+  .name{font-weight:800}
+  .contact{border:1px solid var(--ink);padding:8px 18px;border-radius:40px;font-size:.9rem;font-weight:600}
+  .contact:hover{background:var(--ink);color:var(--bg)}
+  .intro{padding:60px 0 70px;max-width:760px}
+  .intro h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;letter-spacing:-.02em}
+  .intro h1 span{color:var(--accent)}
+  .intro p{color:var(--muted);font-size:1.15rem;margin-top:20px}
+  .services{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .services span{background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:40px;font-size:.88rem}
+  h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);margin-bottom:22px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-bottom:80px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.08)}
+  .thumb{aspect-ratio:16/10;overflow:hidden;position:relative;border-bottom:1px solid var(--line)}
+  .thumb iframe{width:1280px;height:800px;border:0;transform:scale(.27);transform-origin:0 0;pointer-events:none}
+  .card .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h3{font-size:1.2rem}
+  .card p{color:var(--muted);font-size:.93rem}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+  .chips span{font-size:.75rem;background:var(--bg);border:1px solid var(--line);padding:2px 10px;border-radius:20px}
+  .open{color:var(--accent);font-weight:600;font-size:.92rem;margin-top:6px}
+  .how{border-top:1px solid var(--line);padding:70px 0}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .steps div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+  .steps b{color:var(--accent);font-size:1.6rem}
+  .steps h3{margin:6px 0}
+  .steps p{color:var(--muted);font-size:.93rem}
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.85rem;text-align:center}
+  @media(max-width:860px){.grid,.steps{grid-template-columns:1fr}.thumb iframe{transform:scale(.5)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="name">Lorenzo C.</span><a class="contact" href="#">Contact me on Fiverr</a></header>
+
+  <section class="intro">
+    <h1>Websites and automations that <span>save small businesses time</span>.</h1>
+    <p>I build fast, mobile-friendly websites for restaurants, B&amp;Bs, gyms and local shops, and I automate repetitive work with Excel, Google Sheets and Python.</p>
+    <div class="services"><span>Landing pages</span><span>Business websites</span><span>Booking &amp; contact forms</span><span>Excel / Sheets automation</span><span>Python scripts</span></div>
+  </section>
+
+  <h2>Selected projects</h2>
+  <div class="grid">
+    <a class="card" href="ristorante/index.html">
+      <div class="thumb"><iframe src="ristorante/index.html" loading="lazy" tabindex="-1" title="Restaurant preview"></iframe></div>
+      <div class="body"><h3>Osteria del Borgo</h3><p>Restaurant website with an interactive menu by category and a table reservation form that checks opening days.</p>
+        <div class="chips"><span>HTML/CSS</span><span>JavaScript</span><span>Responsive</span></div><span class="open">View live demo →</span></div>
+    </a>
+    <a class="card" href="bnb/index.html">
+      <div class="thumb"><iframe src="bnb/index.html" loading="lazy" tabindex="-1" title="B&B preview"></iframe></div>
+      <div class="body"><h3>Casa Lucia B&amp;B</h3><p>Bed &amp; breakfast site with room cards, a live price calculator (nights, guests, tourist tax) and a booking request form.</p>
+        <div class="chips"><span>HTML/CSS</span><span>JavaScript</span><span>Price calculator</span></div><span class="open">View live demo →</span></div>
+    </a>
+    <a class="card" href="palestra/index.html">
+      <div class="thumb"><iframe src="palestra/index.html" loading="lazy" tabindex="-1" title="Gym preview"></iframe></div>
+      <div class="body"><h3>Forma Fitness</h3><p>Gym website with a weekly class schedule and spot booking, monthly/yearly membership plans and a BMI calculator.</p>
+        <div class="chips"><span>HTML/CSS</span><span>JavaScript</span><span>Interactive UI</span></div><span class="open">View live demo →</span></div>
+    </a>
+  </div>
+
+  <section class="how">
+    <h2>How I work</h2>
+    <div class="steps">
+      <div><b>1</b><h3>Tell me what you need</h3><p>Send a message with your idea. I'll reply with a clear proposal, price and delivery time.</p></div>
+      <div><b>2</b><h3>First version fast</h3><p>You get a first version within days and we refine it together.</p></div>
+      <div><b>3</b><h3>Online and ready</h3><p>I help you publish it and explain how to update texts and images.</p></div>
+    </div>
+  </section>
+</div>
+<footer>The projects above are demo websites for fictional businesses, built as portfolio samples.</footer>
+</body>
+</html>

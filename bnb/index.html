@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Lucia – Bed & Breakfast by the Sea</title>
+<meta name="description" content="Casa Lucia B&B: bright rooms, homemade breakfast and the sea 5 minutes away. Check prices and book directly.">
+<style>
+  :root{--sea:#1f6f8b;--sea-d:#134a5e;--sand:#f7f1e6;--ink:#20313a;--muted:#5f727c;--sun:#f2a65a;--white:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--white);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  header{position:absolute;top:0;left:0;right:0;z-index:5}
+  nav{display:flex;justify-content:space-between;align-items:center;height:76px;color:var(--white)}
+  .logo{font-family:Georgia,serif;font-size:1.5rem;font-style:italic}
+  .links{display:flex;gap:28px;font-size:.95rem}
+  .btn{display:inline-block;background:var(--sun);color:var(--ink);padding:13px 26px;border-radius:12px;font-weight:600;border:0;cursor:pointer;font-size:1rem}
+  .btn:hover{filter:brightness(1.05)}
+  .hero{min-height:88vh;display:flex;align-items:flex-end;padding-bottom:110px;color:var(--white);position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#8fd0e3 0%,#cfeef2 45%,#f9d9a8 62%,#2a8bab 62.2%,#1f6f8b 80%,#134a5e 100%)}
+  .hero .sun{position:absolute;width:150px;height:150px;border-radius:50%;background:#ffd28a;left:62%;top:40%;box-shadow:0 0 90px #ffd28a}
+  .hero svg{position:absolute;left:0;right:0;bottom:0;width:100%}
+  .hero-text{position:relative;z-index:2;width:100%}
+  .hero h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.05;max-width:700px;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+  .hero p{font-size:1.2rem;max-width:520px;margin:18px 0 28px;text-shadow:0 1px 10px rgba(0,0,0,.3)}
+  .quick{position:relative;z-index:3;margin-top:-52px}
+  .quick form{background:var(--white);border-radius:18px;box-shadow:0 20px 50px rgba(19,74,94,.18);padding:20px;display:grid;grid-template-columns:repeat(3,1fr) auto;gap:14px;align-items:end}
+  label{display:flex;flex-direction:column;gap:6px;font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  input,select{border:1px solid #d9e2e6;border-radius:10px;padding:12px;font:inherit;font-size:1rem;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:400}
+  input:focus,select:focus{outline:2px solid var(--sea);border-color:transparent}
+  section{padding:90px 0}
+  .eyebrow{color:var(--sea);font-weight:700;text-transform:uppercase;letter-spacing:.15em;font-size:.8rem}
+  h2{font-family:Georgia,serif;font-weight:normal;font-size:clamp(2rem,4vw,2.8rem);margin:8px 0 12px}
+  .sub{color:var(--muted);max-width:620px;margin-bottom:44px}
+  .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .room{border-radius:18px;overflow:hidden;background:var(--sand);display:flex;flex-direction:column;transition:transform .2s}
+  .room:hover{transform:translateY(-4px)}
+  .room .pic{height:190px;position:relative}
+  .room .pic span{position:absolute;top:14px;left:14px;background:var(--white);font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:20px}
+  .room .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .room h3{font-family:Georgia,serif;font-weight:normal;font-size:1.4rem}
+  .room ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .room li{font-size:.8rem;background:var(--white);padding:3px 10px;border-radius:20px;color:var(--muted)}
+  .room .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+  .room .foot b{font-size:1.4rem;color:var(--sea-d)}
+  .room .foot small{color:var(--muted)}
+  .room button{background:var(--sea);color:var(--white);border:0;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:600}
+  .perks{background:var(--sand)}
+  .perk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .perk{background:var(--white);border-radius:16px;padding:24px}
+  .perk .ico{font-size:1.8rem}
+  .perk h3{margin:10px 0 6px;font-size:1.05rem}
+  .perk p{color:var(--muted);font-size:.92rem}
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  blockquote{border-left:4px solid var(--sun);padding:6px 0 6px 20px}
+  blockquote p{font-family:Georgia,serif;font-size:1.1rem}
+  blockquote cite{display:block;margin-top:10px;color:var(--muted);font-style:normal;font-size:.9rem}
+  .faq details{border-bottom:1px solid #e3e9ec;padding:18px 0}
+  .faq summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between}
+  .faq summary::after{content:"+";color:var(--sea);font-size:1.4rem;line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{color:var(--muted);margin-top:10px}
+  .booking{background:var(--sea-d);color:var(--white)}
+  .booking .sub{color:#c6dde5}
+  .booking-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+  .booking form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .booking label{color:#c6dde5}
+  .full{grid-column:1/-1}
+  .summary{background:var(--white);color:var(--ink);border-radius:18px;padding:26px}
+  .summary h3{font-family:Georgia,serif;font-weight:normal;font-size:1.5rem;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #d9e2e6}
+  .row.total{border:0;font-size:1.3rem;font-weight:700;color:var(--sea-d);padding-top:14px}
+  .msg{margin-top:14px;padding:12px;border-radius:10px;background:#e6f4ea;color:#1e5b31;display:none}
+  .err{color:#b3261e;font-size:.9rem;margin-top:8px;min-height:1.2em}
+  footer{padding:30px 0;text-align:center;color:var(--muted);font-size:.85rem}
+  @media(max-width:900px){
+    .links{display:none}
+    .rooms,.reviews{grid-template-columns:1fr}
+    .perk-grid{grid-template-columns:1fr 1fr}
+    .quick form,.booking-grid,.booking form{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="logo" href="#">Casa Lucia</a><div class="links"><a href="#rooms">Rooms</a><a href="#perks">Why us</a><a href="#reviews">Reviews</a><a href="#book">Book</a></div></nav></header>
+
+<section class="hero">
+  <div class="sun"></div>
+  <svg viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 C 240 80 480 160 720 120 S 1200 80 1440 120 V220 H0z" fill="rgba(255,255,255,.12)"/>
+    <path d="M0 160 C 300 130 520 200 760 165 S 1200 140 1440 170 V220 H0z" fill="#fff"/>
+  </svg>
+  <div class="wrap hero-text">
+    <h1>Wake up to the sound of the sea.</h1>
+    <p>A family-run B&amp;B with 3 bright rooms, homemade breakfast and the beach just 5 minutes on foot.</p>
+    <a href="#book" class="btn">Check availability</a>
+  </div>
+</section>
+
+<div class="wrap quick">
+  <form id="quick">
+    <label>Check-in<input type="date" id="q-in" required></label>
+    <label>Check-out<input type="date" id="q-out" required></label>
+    <label>Guests<select id="q-guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+    <button class="btn" type="submit">See prices</button>
+  </form>
+</div>
+
+<section id="rooms">
+  <div class="wrap">
+    <div class="eyebrow">Rooms</div>
+    <h2>Three rooms, each with its own story</h2>
+    <p class="sub">All rooms include breakfast, Wi-Fi, air conditioning and fresh towels for the beach. Book directly with us for the best price.</p>
+    <div class="rooms" id="room-list"></div>
+  </div>
+</section>
+
+<section id="perks" class="perks">
+  <div class="wrap">
+    <div class="eyebrow">Why guests love us</div>
+    <h2>Small details, big difference</h2>
+    <p class="sub"></p>
+    <div class="perk-grid">
+      <div class="perk"><div class="ico">🥐</div><h3>Homemade breakfast</h3><p>Cakes baked every morning, local jam and real Italian coffee.</p></div>
+      <div class="perk"><div class="ico">🏖️</div><h3>Beach 5 min away</h3><p>Free umbrellas and beach towels for every guest.</p></div>
+      <div class="perk"><div class="ico">🚲</div><h3>Free bikes</h3><p>Explore the coastline and the old town at your own pace.</p></div>
+      <div class="perk"><div class="ico">🅿️</div><h3>Private parking</h3><p>Free and secure parking inside the garden.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="eyebrow">Reviews</div>
+    <h2>What our guests say</h2>
+    <p class="sub">Sample reviews for this demo website.</p>
+    <div class="reviews">
+      <blockquote><p>"Lucia made us feel at home from the first minute. The breakfast alone is worth the trip!"</p><cite>— Anna, Germany · ★★★★★</cite></blockquote>
+      <blockquote><p>"Spotless room, beautiful terrace and the sea is really close. We'll be back next summer."</p><cite>— Marco, Milan · ★★★★★</cite></blockquote>
+      <blockquote><p>"Quiet, clean and very good value. Great tips on where to eat in town."</p><cite>— Claire, France · ★★★★★</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="faq" style="padding-top:0">
+  <div class="wrap" style="max-width:800px">
+    <div class="eyebrow">FAQ</div>
+    <h2>Good to know</h2>
+    <details open><summary>What time is check-in and check-out?</summary><p>Check-in from 14:00 to 20:00, check-out by 10:30. Late arrival? Just let us know.</p></details>
+    <details><summary>Is breakfast included?</summary><p>Yes, breakfast is always included, served 8:00–10:30 on the terrace.</p></details>
+    <details><summary>Can I cancel my booking?</summary><p>Free cancellation up to 7 days before arrival.</p></details>
+    <details><summary>Are pets allowed?</summary><p>Small pets are welcome in the Garden Room, on request.</p></details>
+  </div>
+</section>
+
+<section id="book" class="booking">
+  <div class="wrap booking-grid">
+    <div>
+      <div class="eyebrow" style="color:var(--sun)">Book direct</div>
+      <h2>Request your stay</h2>
+      <p class="sub">No booking fees. We reply within a few hours to confirm.</p>
+      <form id="book-form">
+        <label>Check-in<input type="date" id="in" required></label>
+        <label>Check-out<input type="date" id="out" required></label>
+        <label>Room<select id="room"></select></label>
+        <label>Guests<select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        <label>Name<input id="name" required placeholder="Your full name"></label>
+        <label>Email<input id="email" type="email" required placeholder="you@example.com"></label>
+        <div class="err full" id="err"></div>
+        <button class="btn full" type="submit">Send request</button>
+      </form>
+    </div>
+    <div class="summary">
+      <h3>Your stay</h3>
+      <div class="row"><span>Room</span><span id="s-room">–</span></div>
+      <div class="row"><span>Nights</span><span id="s-nights">–</span></div>
+      <div class="row"><span>Price per night</span><span id="s-price">–</span></div>
+      <div class="row"><span>Tourist tax</span><span id="s-tax">–</span></div>
+      <div class="row total"><span>Total</span><span id="s-total">–</span></div>
+      <div class="msg" id="msg" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<footer>© Casa Lucia B&amp;B · Demo project – fictional business created as a web design portfolio sample</footer>
+
+<script>
+const ROOMS=[
+  {id:'sea',name:'Sea View Room',price:95,max:2,tag:'Most booked',bg:'linear-gradient(160deg,#8fd0e3,#1f6f8b)',feat:['Balcony','Sea view','Double bed']},
+  {id:'garden',name:'Garden Room',price:75,max:3,tag:'Pet friendly',bg:'linear-gradient(160deg,#cfe8b8,#4f8a4a)',feat:['Garden access','Double + sofa bed','Quiet']},
+  {id:'family',name:'Family Suite',price:120,max:4,tag:'For families',bg:'linear-gradient(160deg,#f9d9a8,#d98a4a)',feat:['2 rooms','Up to 4 guests','Kitchenette']}
+];
+const TAX=2; // per person per night
+const $=id=>document.getElementById(id);
+$('room-list').innerHTML=ROOMS.map(r=>`<article class="room"><div class="pic" style="background:${r.bg}"><span>${r.tag}</span></div><div class="body"><h3>${r.name}</h3><ul>${r.feat.map(f=>`<li>${f}</li>`).join('')}<li>Max ${r.max} guests</li></ul><div class="foot"><div><b>€${r.price}</b> <small>/ night</small></div><button data-room="${r.id}">Choose</button></div></div></article>`).join('');
+ROOMS.forEach(r=>$('room').add(new Option(`${r.name} – €${r.price}/night`,r.id)));
+const today=new Date().toISOString().slice(0,10);
+['in','out','q-in','q-out'].forEach(i=>$(i).min=today);
+const fmt=n=>'€'+n.toFixed(2).replace('.00','');
+function nights(){const a=new Date($('in').value),b=new Date($('out').value);return (a&&b)?Math.round((b-a)/864e5):0}
+function update(){
+  const r=ROOMS.find(x=>x.id===$('room').value),n=nights(),g=+$('guests').value;
+  $('s-room').textContent=r.name;$('s-price').textContent=fmt(r.price);
+  $('err').textContent='';
+  if(g>r.max)$('err').textContent=`The ${r.name} hosts max ${r.max} guests. Please choose another room.`;
+  if($('in').value&&$('out').value&&n<=0)$('err').textContent='Check-out must be after check-in.';
+  if(n>0){const tax=TAX*g*Math.min(n,7);$('s-nights').textContent=n;$('s-tax').textContent=fmt(tax);$('s-total').textContent=fmt(r.price*n+tax)}
+  else{['s-nights','s-tax','s-total'].forEach(i=>$(i).textContent='–')}
+}
+['in','out','room','guests'].forEach(i=>$(i).addEventListener('input',update));
+document.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{$('room').value=b.dataset.room;update();$('book').scrollIntoView()});
+$('quick').addEventListener('submit',e=>{e.preventDefault();$('in').value=$('q-in').value;$('out').value=$('q-out').value;$('guests').value=$('q-guests').value;update();$('book').scrollIntoView()});
+$('book-form').addEventListener('submit',e=>{
+  e.preventDefault();update();
+  if($('err').textContent||nights()<=0)return;
+  $('msg').textContent=`Thank you, ${$('name').value}! We received your request and will confirm availability at ${$('email').value} within a few hours.`;
+  $('msg').style.display='block';
+});
+update();
+</script>
+</body>
+</html>
